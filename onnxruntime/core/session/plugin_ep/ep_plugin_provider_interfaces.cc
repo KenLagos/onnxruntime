@@ -1000,4 +1000,12 @@ OrtGraphCaptureNodeAssignmentPolicy PluginExecutionProvider::GetGraphCaptureNode
   return ort_ep_->GetGraphCaptureNodeAssignmentPolicy(ort_ep_.get());
 }
 
+Status PluginExecutionProvider::OnSessionInitializationEnd(){
+  if (ort_ep_->OnSessionInitializationEnd == nullptr) {
+    return Base::OnSessionInitializationEnd();
+  }
+
+  return ToStatusAndRelease(ort_ep_->OnSessionInitializationEnd(ort_ep_.get()));
+}
+
 }  // namespace onnxruntime

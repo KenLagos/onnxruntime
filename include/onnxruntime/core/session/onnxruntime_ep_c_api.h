@@ -2466,6 +2466,18 @@ struct OrtEp {
    */
   ORT_API_T(OrtGraphCaptureNodeAssignmentPolicy, GetGraphCaptureNodeAssignmentPolicy,
             _In_ const OrtEp* this_ptr);
+
+  /** \brief Called by ORT to notify the EP that session initialization has completed.
+   *
+   * \param[in] this_ptr The OrtEp instance.
+   *
+   * \snippet{doc} snippets.dox OrtStatus Return Value
+   *
+   * \note Implementation of this function is optional.
+   *
+   * \since Version 1.26.
+   */
+  ORT_API2_STATUS(OnSessionInitializationEnd, _In_ OrtEp* this_ptr);
 };
 
 /** \brief The function signature that ORT will call to create OrtEpFactory instances.
